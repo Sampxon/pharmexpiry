@@ -1,0 +1,263 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;PharmExpiry Tracker&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>* { margin: 0; padding: 0; box-sizing: border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container { max-width: 1200px; margin: 0 auto; padding: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header h1 { color: #333; font-size: 28px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header button { background: #667eea; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px; margin-left: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat { background: white; padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat h3 { font-size: 32px; margin: 10px 0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat.expired { border-left: 4px solid #ef4444; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat.critical { border-left: 4px solid #f59e0b; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat.warning { border-left: 4px solid #eab308; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat.total { border-left: 4px solid #10b981; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.products { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.product { padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #ddd; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.product.expired { background: #fee; border-color: #ef4444; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.product.critical { background: #fef3c7; border-color: #f59e0b; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.product h3 { margin-bottom: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal.active { display: flex; align-items: center; justify-content: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-content { background: white; border-radius: 12px; padding: 30px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>video { width: 100%; border-radius: 8px; margin: 15px 0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button { background: #667eea; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 16px; margin: 5px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button:hover { background: #5568d3; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input, select { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.login { max-width: 400px; margin: 100px auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.login h2 { margin-bottom: 20px; text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.logout { background: #ef4444; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="app"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let state = { user: null, products: [], cabinets: [], view: 'dashboard', capturing: false, processing: false, newProduct: {}, stream: null };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function init() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const res = await fetch('/api/data');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (res.status === 401) { showLogin(); return; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const data = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.products = data.products;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.cabinets = data.cabinets;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.user = 'logged in';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showLogin() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('app').innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="login"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2&gt;🔐 PharmExpiry Login&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="username" placeholder="Username" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="password" id="password" placeholder="Password" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="login()"&gt;Login&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p style="margin-top:15px; font-size:12px; color:#666;"&gt;Demo: admin/admin123&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function login() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const res = await fetch('/login', {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>headers: {'Content-Type': 'application/json'},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>body: JSON.stringify({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>username: document.getElementById('username').value,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>password: document.getElementById('password').value</p>
+<p class="p1"><span class="Apple-converted-space">                </span>})</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const data = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (data.success) { init(); } else { alert('Invalid credentials'); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function logout() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>await fetch('/logout');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showLogin();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getDays(d) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const exp = new Date(d);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const today = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return Math.ceil((exp - today) / 86400000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function startCamera() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.capturing = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('video').srcObject = state.stream;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function stopCamera() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.stream) state.stream.getTracks().forEach(t =&gt; t.stop());</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.capturing = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function capture() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.processing = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('status').textContent = '🔄 Processing...';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const video = document.getElementById('video');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const canvas = document.createElement('canvas');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>canvas.width = video.videoWidth;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>canvas.height = video.videoHeight;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>canvas.getContext('2d').drawImage(video, 0, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const img = canvas.toDataURL('image/jpeg');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const res = await fetch('/api/scan', {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>headers: {'Content-Type': 'application/json'},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>body: JSON.stringify({image: img})</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const result = await res.json();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (result.success) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (result.barcode) state.newProduct.barcode = result.barcode;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (result.name) state.newProduct.name = result.name;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (result.expiry) state.newProduct.expiryDate = result.expiry;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('status').textContent = '✅ Detected!';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; { stopCamera(); render(); }, 1500);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('status').textContent = '⚠️ Try again';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.processing = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function addProduct() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!state.newProduct.name || !state.newProduct.expiryDate || !state.newProduct.cabinet) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert('Fill required fields');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.products.push({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: Date.now(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>...state.newProduct,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>quantity: parseInt(state.newProduct.quantity) || 1,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>serialNumber: 'P' + Date.now(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>addedDate: new Date().toISOString().split('T')[0]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>await fetch('/api/data', {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>headers: {'Content-Type': 'application/json'},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>body: JSON.stringify({products: state.products, cabinets: state.cabinets})</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.newProduct = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.view = 'dashboard';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function render() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const stats = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>expired: state.products.filter(p =&gt; getDays(p.expiryDate) &lt; 0).length,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>critical: state.products.filter(p =&gt; { const d = getDays(p.expiryDate); return d &gt;= 0 &amp;&amp; d &lt;= 7; }).length,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>warning: state.products.filter(p =&gt; { const d = getDays(p.expiryDate); return d &gt; 7 &amp;&amp; d &lt;= 30; }).length,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>total: state.products.length</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('app').innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${state.capturing ? `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="modal active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;video id="video" autoplay playsinline&gt;&lt;/video&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p id="status" style="text-align:center; margin:10px 0;"&gt;Position product in view&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="capture()" ${state.processing ? 'disabled' : ''}&gt;📸 CAPTURE&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="stopCamera()"&gt;✕ Close&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>` : ''}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h1&gt;💊 PharmExpiry Tracker&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="state.view='add'; render()"&gt;➕ Add Product&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="logout" onclick="logout()"&gt;Logout&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${state.view === 'dashboard' ? `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="stats"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="stat expired"&gt;&lt;p&gt;Expired&lt;/p&gt;&lt;h3&gt;${stats.expired}&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="stat critical"&gt;&lt;p&gt;Critical&lt;/p&gt;&lt;h3&gt;${stats.critical}&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="stat warning"&gt;&lt;p&gt;Warning&lt;/p&gt;&lt;h3&gt;${stats.warning}&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="stat total"&gt;&lt;p&gt;Total&lt;/p&gt;&lt;h3&gt;${stats.total}&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="products"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${state.products.map(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>const days = getDays(p.expiryDate);</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>const cls = days &lt; 0 ? 'expired' : days &lt;= 7 ? 'critical' : '';</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="product ${cls}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h3&gt;${p.name}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p&gt;📅 ${p.expiryDate} | 📍 ${p.cabinet} | 📦 Qty: ${p.quantity} | ${days &lt; 0 ? `${Math.abs(days)}d overdue` : `${days}d left`}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>` : `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="products"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h2&gt;Add Product&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="startCamera()"&gt;📸 SCAN&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" id="barcode" placeholder="Barcode" value="${state.newProduct.barcode || ''}" onchange="state.newProduct.barcode=this.value"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" id="name" placeholder="Product Name *" value="${state.newProduct.name || ''}" onchange="state.newProduct.name=this.value"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="date" id="expiry" value="${state.newProduct.expiryDate || ''}" onchange="state.newProduct.expiryDate=this.value"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;select onchange="state.newProduct.cabinet=this.value"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value=""&gt;Select Cabinet *&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>${state.cabinets.map(c =&gt; `&lt;option value="${c}"&gt;${c}&lt;/option&gt;`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" placeholder="Quantity" value="${state.newProduct.quantity || ''}" onchange="state.newProduct.quantity=this.value"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="addProduct()"&gt;💾 Save&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="state.view='dashboard'; render()"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>init();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+<p class="p1">```</p>
+<p class="p2"><br></p>
+<p class="p1">#### **3. requirements.txt**</p>
+<p class="p1">```</p>
+<p class="p1">Flask==3.0.0</p>
+<p class="p1">opencv-python-headless==4.8.1.78</p>
+<p class="p1">pyzbar==0.1.9</p>
+<p class="p1">pytesseract==0.3.10</p>
+<p class="p1">Pillow==10.1.0</p>
+<p class="p1">numpy==1.26.2</p>
+<p class="p1">gunicorn==21.2.0</p>
+<p class="p1">```</p>
+<p class="p2"><br></p>
+<p class="p1">#### **4. .gitignore**</p>
+<p class="p1">```</p>
+<p class="p1">venv/</p>
+<p class="p1">__pycache__/</p>
+<p class="p1">*.pyc</p>
+<p class="p1">data.json</p>
+<p class="p1">.DS_Store</p>
+<p class="p1">```</p>
+<p class="p2"><br></p>
+<p class="p1">#### **5. Procfile**</p>
+<p class="p1">```</p>
+<p class="p1">web: gunicorn app:app</p>
+</body>
+</html>
